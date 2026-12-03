@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Business name] | Website audits and fixes for small businesses</title>
+<meta name="description" content="I help small businesses find and fix what's stopping their website from bringing in customers. Book a free 15-minute intro call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BRAND THEME: "Garden table" (see style guide)
+   Change colours here and they update across the whole site.
+   ============================================================ */
+:root{
+  --bg:#f6efe2;      /* Oat: page background */
+  --ink:#263a2e;     /* Forest: main text, dark sections */
+  --soft:#5d6a5f;    /* secondary text */
+  --line:#e2d8c6;    /* thin dividers */
+  --pane:#ebe2cf;    /* Linen: alternate section background */
+  --green:#2f5d45;   /* Fern: buttons and links */
+  --pen:#3e5f9e;     /* Blueberry: circled problems, step labels, timeline */
+  --ph:#fbe7a8;      /* placeholder highlight (remove once filled in) */
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+
+/* Placeholders: highlighted text you still need to replace */
+.ph{background:var(--ph);border-bottom:2px dashed rgba(21,23,26,.45);padding:0 4px;border-radius:3px;font-weight:700}
+.ph.block{display:block;padding:14px 16px;border:2px dashed rgba(21,23,26,.35);border-radius:10px;font-weight:600}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--green);color:#fbf6ec;font-weight:700;text-decoration:none;border:0;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(246,239,226,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+nav .brand{font-weight:800;margin-right:auto;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav .links a{text-decoration:none;padding:6px 0}
+nav .links a:hover{color:var(--green)}
+
+.hero h1{max-width:20ch}
+.hero .lede{font-size:18px;color:var(--soft);margin-top:16px;max-width:58ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+
+.problems{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.shot{background:var(--pane);border-radius:16px;padding:clamp(10px,2vw,22px)}
+.shot svg{display:block;width:100%;height:auto}
+.marks h2{margin-bottom:8px}
+.marks>p{color:var(--soft)}
+.marks ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.marks ol li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
+.num{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--pen);color:var(--pen);display:grid;place-items:center;font:600 22px/1 Caveat,cursive}
+.marks b{display:block}
+.older{margin:18px 0 0;color:var(--soft);font-size:15px}
+.after{margin-top:18px;font-weight:700}
+
+.alt{background:var(--pane)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.head p{color:var(--soft);margin:0}
+.free{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);margin-bottom:20px}
+.free h3{font-size:24px;margin-bottom:8px}
+.free p{margin:0;color:var(--soft)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--pen);margin-bottom:6px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tier{background:var(--bg);border-radius:16px;padding:clamp(20px,2.5vw,28px);display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.tier.lead{border:2px solid var(--ink)}
+.tier .step{font:600 26px/1 Caveat,cursive;color:var(--pen)}
+.tier p{margin:0;color:var(--soft)}
+.tier ul{margin:4px 0 0;padding-left:20px;display:grid;gap:4px}
+.price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.price strong{font-size:20px;display:block}
+
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.timeline{list-style:none;margin:20px 0 0;padding:0;border-left:3px solid var(--pen);display:grid;gap:18px}
+.timeline li{padding-left:20px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--pen)}
+.timeline b{display:block}
+.quote{display:grid;gap:14px;align-content:start}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ba .ph.block{min-height:120px;display:grid;place-items:center;text-align:center}
+
+.about{display:grid;grid-template-columns:minmax(160px,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+/* Headshot slot: shows images/headshot.jpg, or the dashed placeholder until that file exists */
+.photo{aspect-ratio:4/5;border-radius:16px;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .ph.block{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border-radius:16px}
+.photo img + .ph.block{display:none}
+.photo.missing img{display:none}
+.photo.missing .ph.block{display:grid}
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.faq h3{font-size:18px;margin-bottom:6px}
+.faq p{color:var(--soft);margin:0}
+
+.close{background:var(--ink);color:#f6efe2}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.close p{color:#cfd6cc}
+.close .ph{color:var(--ink);background:var(--ph)}
+.close .btn{background:var(--bg);color:var(--ink)}
+.contact{display:grid;gap:8px;font-size:15px}
+
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* Red-pen circles drawing in on page load */
+.pen{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1s ease-out forwards}
+.pen.d2{animation-delay:.35s}.pen.d3{animation-delay:.7s}.pen.d4{animation-delay:1.05s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+@media(max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}.head,.close .wrap,.story,.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.problems,.free{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:220px}.ba{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pen{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="ph">[Business name]</span></a>
+    <div class="links">
+      <a href="#problems">Common problems</a>
+      <a href="#how">How it works</a>
+      <a href="#work">Recent work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="#contact">Book a free call</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1>Is your website bringing in customers, or quietly losing them?</h1>
+    <p class="lede">I help small businesses find and fix what's stopping their website from bringing in customers. Maybe it launched last month with broken links and leftover placeholder text. Maybe it's been years since anyone checked it properly. Either way, I'll show you what's broken and fix it.</p>
+    <div class="cta-row">
+      <a class="btn" href="#contact">Book a free 15-minute call</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="problems" style="padding-top:0">
+  <div class="wrap problems">
+    <div class="shot" role="img" aria-label="Illustration of a small business website with four problems circled in blue pen">
+      <svg viewBox="0 0 600 430" aria-hidden="true">
+        <rect x="4" y="4" width="592" height="422" rx="14" fill="#fffdf8" stroke="#d9cfbd" stroke-width="2"/>
+        <path d="M4 18a14 14 0 0 1 14-14h564a14 14 0 0 1 14 14v26H4z" fill="#eceef0"/>
+        <circle cx="26" cy="24" r="6" fill="#ff6159"/><circle cx="46" cy="24" r="6" fill="#ffbd2e"/><circle cx="66" cy="24" r="6" fill="#28c941"/>
+        <rect x="96" y="13" width="300" height="22" rx="11" fill="#ffffff"/>
+        <text x="112" y="29" font-family="DM Sans,sans-serif" font-size="13" fill="#6b7076">yourbusiness.com</text>
+        <rect x="30" y="64" width="90" height="14" rx="4" fill="#4a4f55"/>
+        <rect x="380" y="67" width="44" height="8" rx="4" fill="#b8bec4"/><rect x="436" y="67" width="44" height="8" rx="4" fill="#b8bec4"/><rect x="492" y="67" width="76" height="8" rx="4" fill="#b8bec4"/>
+        <rect x="30" y="100" width="540" height="130" rx="10" fill="#e8eef2"/>
+        <rect x="54" y="122" width="250" height="18" rx="5" fill="#4a4f55"/>
+        <text x="54" y="168" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#55606a">Lorem ipsum dolor sit amet,</text>
+        <text x="54" y="190" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#55606a">consectetur adipiscing elit.</text>
+        <rect x="360" y="118" width="186" height="94" rx="8" fill="#c9d6de"/>
+        <path d="M378 196l34-38 26 26 18-16 44 28z" fill="#a9bcc8"/><circle cx="508" cy="142" r="11" fill="#a9bcc8"/>
+        <g font-family="DM Sans,sans-serif">
+          <rect x="30" y="250" width="170" height="150" rx="10" fill="#f3f5f7"/>
+          <rect x="46" y="264" width="138" height="62" rx="6" fill="#dfe6eb"/>
+          <rect x="46" y="338" width="100" height="9" rx="4" fill="#47525c"/>
+          <text x="46" y="378" font-size="20" font-weight="800" fill="#4a4f55">$49.00</text>
+          <rect x="215" y="250" width="170" height="150" rx="10" fill="#f3f5f7"/>
+          <rect x="231" y="264" width="138" height="62" rx="6" fill="#dfe6eb"/>
+          <rect x="231" y="338" width="110" height="9" rx="4" fill="#47525c"/>
+          <text x="231" y="370" font-size="13" fill="#55606a">Now only $59.00</text>
+          <rect x="231" y="380" width="80" height="8" rx="4" fill="#c3c9ce"/>
+          <rect x="400" y="250" width="170" height="150" rx="10" fill="#4a4f55"/>
+          <text x="418" y="284" font-size="15" font-weight="700" fill="#ffffff">Ready to order?</text>
+          <rect x="418" y="296" width="120" height="8" rx="4" fill="#6f8798"/>
+          <rect x="418" y="340" width="120" height="38" rx="19" fill="#a9b1b8"/>
+          <text x="478" y="364" font-size="14" font-weight="800" fill="#4a4f55" text-anchor="middle">Shop now</text>
+        </g>
+        <g fill="none" stroke="#3e5f9e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="pen" d="M44 150c70-14 200-12 252 6 22 8 22 40-6 48-80 18-210 14-246-6-20-12-16-40 10-48"/>
+          <path class="pen d2" d="M38 360c40-12 92-10 112 4 12 12-4 26-30 28-36 2-80-2-88-14-6-10 4-18 14-20M226 356c50-12 110-10 128 4 10 12-8 22-40 24-40 2-84-2-92-12-5-8 2-14 10-16"/>
+          <path class="pen d3" d="M408 336l144 46M552 336l-144 46"/>
+          <path class="pen d4" d="M486 60c38-8 82-4 90 8 6 12-14 20-46 22-32 2-58-4-60-14-1-8 8-12 18-14"/>
+        </g>
+        <g font-family="Caveat,cursive" font-weight="600" font-size="28" fill="#3e5f9e" text-anchor="middle">
+          <circle cx="316" cy="152" r="17" fill="#ffffff" stroke="#3e5f9e" stroke-width="3"/><text x="316" y="161">1</text>
+          <circle cx="200" cy="230" r="17" fill="#ffffff" stroke="#3e5f9e" stroke-width="3"/><text x="200" y="239">2</text>
+          <circle cx="574" cy="320" r="17" fill="#ffffff" stroke="#3e5f9e" stroke-width="3"/><text x="574" y="329">3</text>
+          <circle cx="470" cy="104" r="17" fill="#ffffff" stroke="#3e5f9e" stroke-width="3"/><text x="470" y="113">4</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="marks">
+      <h2>Sound familiar?</h2>
+      <p>These turn up on brand new sites and ones that have been live for years.</p>
+      <ol>
+        <li><span class="num">1</span><b>Placeholder text still showing</b></li>
+        <li><span class="num">2</span><b>Prices and product details that don't match</b></li>
+        <li><span class="num">3</span><b>Buttons that go nowhere</b></li>
+        <li><span class="num">4</span><b>Links to pages that don't exist</b></li>
+      </ol>
+      <p class="older">Older sites also tend to have out-of-date hours or prices, pages that are hard to use on a phone, or no clear way to buy, book or get in touch.</p>
+      <p class="after">Most visitors won't tell you something is broken. They just leave.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Start free. Then pick the help you need.</h2>
+      <p>Each step stands on its own. You can stop after any one of them, and nothing is open-ended unless you want it to be.</p>
+    </div>
+
+    <div class="free">
+      <div>
+        <span class="tag">Start here, free</span>
+        <h3>A 15-minute intro call about your business</h3>
+        <p>A relaxed conversation: what made you reach out, what's frustrating you, and what you want your website to do. Afterwards I take a proper look at your site on my own time, with your goals in mind. If it looks like a good fit, I'll send you a short recorded review of the issues I find. No obligation.</p>
+      </div>
+      <a class="btn" href="#contact">Book a free call</a>
+    </div>
+
+    <div class="tiers">
+      <article class="tier lead">
+        <span class="step">Step 1</span>
+        <h3>Audit: find what's broken</h3>
+        <p>I go through your whole site the way a customer would and give you a clear list of everything that's broken or turning people away, with the most costly problems first.</p>
+        <ul>
+          <li>Fixed scope and fixed price</li>
+          <li>Done in about a week</li>
+          <li>The fee counts toward the Fix sprint if you go ahead</li>
+        </ul>
+        <div class="price"><strong><span class="ph">[Audit price]</span></strong>Fixed price</div>
+      </article>
+
+      <article class="tier">
+        <span class="step">Step 2</span>
+        <h3>Fix sprint: make it right</h3>
+        <p>I make the fixes from your audit list, so your site is accurate, every button and link works, and customers can buy or get in touch without hitting a dead end.</p>
+        <ul>
+          <li>Works straight from your audit list</li>
+          <li>Timeline: <span class="ph">[how long]</span></li>
+        </ul>
+        <div class="price"><strong><span class="ph">[Fix sprint price]</span></strong>Audit fee credited toward this</div>
+      </article>
+
+      <article class="tier">
+        <span class="step">Step 3</span>
+        <h3>Optimise: bring in more customers</h3>
+        <p>We measure where your site stands today, such as visits and enquiries or sales. Then each month I improve your pages and content so more visitors become customers, and you can see the change against where you started.</p>
+        <ul>
+          <li>Starting numbers set in month one</li>
+          <li>Monthly improvements and a progress update</li>
+        </ul>
+        <div class="price"><strong><span class="ph">[Monthly price]</span></strong>Billed monthly</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap story">
+    <div>
+      <h2>Recent work: a family business's new website</h2>
+      <p style="margin-top:14px">A family business took over another company. The old company's website was taken down, and a freelance designer rebuilt it from scratch. It launched with problems that customers could see straight away.</p>
+      <ol class="timeline">
+        <li><b>What went wrong</b>Product information that didn't match what they sold, buttons that did nothing, and placeholder text still on the page.</li>
+        <li><b>What I did</b>I reviewed the whole site, sent a written plan of what needed fixing and in what order, then made the fixes.</li>
+        <li><b>The result</b><span class="ph">[One sentence on what changed for them]</span></li>
+      </ol>
+    </div>
+    <div class="quote">
+      <div class="ph block">[Testimonial from this client, in their words, with their name or "Owner, family business" if they prefer to stay anonymous]</div>
+      <div class="ba">
+        <div class="ph block">[Before screenshot]</div>
+        <div class="ph block">[After screenshot]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="about">
+  <div class="wrap about">
+    <!-- HEADSHOT: save your photo as images/headshot.jpg and it appears here automatically -->
+    <div class="photo">
+      <img src="images/headshot.jpg" alt="Photo of [Your name]" onerror="this.parentNode.classList.add('missing')">
+      <div class="ph block">[Your photo]<br>images/headshot.jpg</div>
+    </div>
+    <div>
+      <h2>Hi, I'm <span class="ph">[Your name]</span></h2>
+      <p style="margin-top:14px">My background is in UX design, which means looking at how real people use a website, and digital marketing, which means getting the right people to it. Put together, I can spot where your site is losing customers and fix it.</p>
+      <div class="ph block">[Two or three sentences in your own words: where you've worked or trained, where you're based, and why you like this work]</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Common questions</h2>
+    <div class="faq">
+      <div><h3>What happens on the free call?</h3><p>It's an introduction. We talk about your business, what prompted you to get in touch and what you want from your website. I don't pick your site apart on the call. I review it properly afterwards, so what I send you is specific to what you told me. There's no obligation to buy anything.</p></div>
+      <div><h3>Do I have to do all three steps?</h3><p>No. Many owners just want the audit list so they or their designer can make the fixes. Each step stands on its own.</p></div>
+      <div><h3>Does my site need to be new?</h3><p>No. If it just launched, the audit gives you a specific list you can hand back to your designer, or I can make the fixes myself. If it's been live for years, the audit shows what's out of date or getting in customers' way.</p></div>
+      <div><h3>What do you need from me to start?</h3><p>Your website address when you book the call. For an audit, <span class="ph">[what you need: logins, product list, etc.]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band close" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Find out what your website is costing you</h2>
+      <p style="margin-top:14px">Book a free 15-minute intro call. Tell me a bit about your business and what's prompted you to look at your website, and I'll take it from there.</p>
+      <!-- BOOKING LINK: replace href="#contact" below with your calendar link, e.g. https://calendly.com/yourname -->
+      <div class="cta-row"><a class="btn" href="#contact">Book a free call</a></div>
+      <p style="margin-top:10px;font-size:14px">Booking link: <span class="ph">[your calendar link]</span></p>
+    </div>
+    <div class="contact">
+      <div>Email: <span class="ph">[your email]</span></div>
+      <div>Phone: <span class="ph">[optional phone]</span></div>
+      <div>LinkedIn: <span class="ph">[optional profile link]</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <span class="ph">[Business name]</span> · <span class="ph">[Location or "Working with businesses anywhere"]</span></span>
+    <span>Draft: highlighted items are placeholders to fill in.</span>
+  </div>
+</footer>
+
+</body>
+</html>
